@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "site-neide-variedades-v2"
+  },
+  "targets": {
+    "site-neide-variedades-v2": {
+      "hosting": {
+        "planos": [
+          "planejamento-aulas-jb"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

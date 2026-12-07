@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Planejamento de Aulas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="no-print">
+      <h1>Planejamento de Aula</h1>
+      <p>Preencha os dados abaixo para salvar na nuvem ou gerar PDF.</p>
+    </header>
+
+    <!-- Formulário de Cadastro / Edição -->
+    <form id="form-plano" class="card">
+      <input type="hidden" id="plano-id">
+
+      <div class="grid-3">
+        <div class="campo">
+          <label for="escola">Escola / Instituição</label>
+          <input type="text" id="escola" placeholder="Nome da escola" required>
+        </div>
+        <div class="campo">
+          <label for="professor">Professor(a)</label>
+          <input type="text" id="professor" placeholder="Seu nome" required>
+        </div>
+        <div class="campo">
+          <label for="data">Data da Aula</label>
+          <input type="date" id="data" required>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="campo">
+          <label for="disciplina">Disciplina / Componente</label>
+          <input type="text" id="disciplina" placeholder="Ex: Matemática, Português" required>
+        </div>
+        <div class="campo">
+          <label for="turma">Turma / Ano</label>
+          <input type="text" id="turma" placeholder="Ex: 5º Ano B" required>
+        </div>
+        <div class="campo">
+          <label for="duracao">Duração / Carga Horária</label>
+          <input type="text" id="duracao" placeholder="Ex: 2 aulas (100 min)" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="campo">
+          <label for="tema">Tema / Objeto de Conhecimento</label>
+          <input type="text" id="tema" placeholder="Assunto principal da aula" required>
+        </div>
+        <div class="campo">
+          <label for="bncc">Habilidades BNCC (Códigos)</label>
+          <input type="text" id="bncc" placeholder="Ex: EF05MA07, EF05MA08">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="objetivos">Objetivos de Aprendizagem</label>
+        <textarea id="objetivos" rows="3" placeholder="O que os alunos devem aprender ao final da aula?" required></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="conteudo">Conteúdo Programático</label>
+        <textarea id="conteudo" rows="3" placeholder="Tópicos que serão abordados" required></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="metodologia">Metodologia / Desenvolvimento da Aula</label>
+        <textarea id="metodologia" rows="4" placeholder="Passo a passo: acolhida, explicação, atividades práticas..." required></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="campo">
+          <label for="recursos">Recursos Didáticos</label>
+          <textarea id="recursos" rows="3" placeholder="Quadro, projetor, livro didático, jogos..."></textarea>
+        </div>
+        <div class="campo">
+          <label for="avaliacao">Avaliação</label>
+          <textarea id="avaliacao" rows="3" placeholder="Como o aprendizado será avaliado?"></textarea>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="observacoes">Observações / Adaptações (Inclusão)</label>
+        <textarea id="observacoes" rows="2" placeholder="Anotações extras ou adaptações para alunos específicos"></textarea>
+      </div>
+
+      <div class="acoes no-print">
+        <button type="submit" class="btn-salvar">Salvar no Firebase</button>
+        <button type="button" id="btn-limpar" class="btn-secundario">Novo / Limpar</button>
+        <button type="button" onclick="window.print()" class="btn-imprimir">Imprimir / Salvar PDF</button>
+      </div>
+    </form>
+
+    <!-- Lista de Planos Salvos -->
+    <section class="lista-section no-print">
+      <div class="lista-header">
+        <h2>Planos Salvos</h2>
+        <input type="text" id="filtro" placeholder="Buscar por disciplina, turma ou tema...">
+      </div>
+      <div id="lista-planos" class="grid-cards">
+        <p>Carregando planos...</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
